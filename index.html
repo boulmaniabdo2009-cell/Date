@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9ecf,#ffd6e8);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    width:90%;
+    max-width:400px;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#ff4d8d;
+    margin-bottom:15px;
+}
+
+p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+.buttons{
+    position:relative;
+    height:160px;
+}
+
+button{
+    border:none;
+    border-radius:15px;
+    padding:14px 28px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+#yesBtn{
+    background:#ff4d8d;
+    color:white;
+}
+
+#noBtn{
+    background:#ddd;
+    position:absolute;
+    left:60%;
+    top:0;
+}
+
+#result{
+    display:none;
+}
+
+input{
+    padding:12px;
+    width:100%;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-top:15px;
+}
+
+.heart{
+    position:absolute;
+    font-size:24px;
+    animation:float 3s linear forwards;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-300px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="questionCard">
+
+    <h1>Will you go on a date with me? ❤️</h1>
+
+    <p id="message">
+        Please think carefully 😌
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 😭</button>
+    </div>
+
+</div>
+
+<div class="card" id="result">
+
+    <h1>YAYYYYY 🎉❤️</h1>
+
+    <p>
+        I knew you'd say yes 😭💕
+    </p>
+
+    <p>
+        So... when are we going? 👀
+    </p>
+
+    <input type="date">
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const msg = document.getElementById("message");
+
+let count = 0;
+
+const texts = [
+"Are you sure? 🥺",
+"Really sure? 😭",
+"Think again 😔",
+"You're breaking my heart 💔",
+"Last chance 😭",
+"Pleaseee 😭❤️",
+"Why are you like this 😭",
+"Fine... try again 😔"
+];
+
+function moveButton(){
+
+    count++;
+
+    msg.innerText = texts[Math.min(count-1,texts.length-1)];
+
+    let maxX = window.innerWidth - 120;
+    let maxY = window.innerHeight - 100;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    let scale = 1 + count * 0.15;
+    yesBtn.style.transform = `scale(${scale})`;
+}
+
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+yesBtn.addEventListener("click", ()=>{
+
+    document.getElementById("questionCard").style.display="none";
+    document.getElementById("result").style.display="block";
+
+    for(let i=0;i<50;i++){
+
+        let heart=document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.className="heart";
+
+        heart.style.left=Math.random()*window.innerWidth+"px";
+        heart.style.top=window.innerHeight+"px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },3000);
+    }
+
+});
+
+</script>
+
+</body>
+</html>
